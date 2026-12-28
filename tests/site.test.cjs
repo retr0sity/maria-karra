@@ -1,5 +1,4 @@
 // Tests for the website in MariaKarra_new_version. Run with: node --test tests/site.test.cjs
-// A test marked "todo" describes a known bug: it is reported, but does not fail the run.
 const { test } = require('node:test'), assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path'), vm = require('vm'), { execFileSync } = require('child_process');
 const site = path.join(__dirname, '../MariaKarra_new_version');
@@ -41,14 +40,14 @@ test('every project page opens', () => {
   }
 });
 
-test('the first thumbnail is marked as the active one', { todo: 'a space is missing between the two class names in project.js' }, () => {
+test('the first thumbnail is marked as the active one', () => {
   assert.ok(open('1').thumbnails[0].className.split(' ').includes('active-thumbnail'));
 });
 
-test('an unknown project does not break the page', { todo: 'project.js assumes that the project exists' }, () => {
-  open('does-not-exist');
+test('an unknown project gives a clear message', () => {
+  assert.equal(open('does-not-exist').found['.project-title'].textContent, 'Project not found');
 });
 
-test('no addresses of the own computer are left in the scripts', { todo: 'index.js still contains localhost:1234' }, () => {
+test('no addresses of the own computer are left in the scripts', () => {
   assert.doesNotMatch(read('index.js'), /localhost/);
 });
